@@ -6,5 +6,11 @@ if(op==='load'){if(!core){importScripts(base+'/ffmpeg-core.js');core=await creat
 else if(op==='write'){core.FS.writeFile(args[0],args[1]);value=true}
 else if(op==='delete'){try{core.FS.unlink(args[0])}catch{}value=true}
 else if(op==='read'){value=core.FS.readFile(args[0]);self.postMessage({id,value},[value.buffer]);return}
-else if(op==='exec'){logs=[];core.exec(...args);value={code:core.ret,logs:logs.join('\n')};core.reset()}
+else if(op==='exec'){
+// The client sends call('exec', string[]), so RPC args is [string[]].
+const cmd=Array.isArray(args[0])&&args.length===1?args[0]:args;
+if(!cmd.length||!cmd.every(x=>typeof x==='string'))throw Error('Lệnh FFmpeg phải là danh sách chuỗi.');
+logs=[];
+try{core.exec(...cmd);value={code:core.ret,logs:logs.join('\n')}}finally{core.reset()}
+}
 else throw Error('Lệnh không hợp lệ');self.postMessage({id,value})}catch(e){self.postMessage({id,error:String(e.message||e)})}};

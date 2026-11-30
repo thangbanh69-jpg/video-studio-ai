@@ -1,24 +1,11 @@
-VIDEO STUDIO AI PRO 3.0 – FREE EDITION
+VIDEO STUDIO AI 4.0 FREE — REDESIGN
 
-CẬP NHẬT WEBSITE CŨ (không tạo repository mới)
-1. Lưu dự án đang làm hoặc tải file .vsp từ bản 2.0 trước khi cập nhật.
-2. Giải nén ZIP. Tải toàn bộ 8 file bên trong vào thư mục gốc nhánh main của repository video-studio-ai, ghi đè các file trùng tên. Commit changes.
-3. Kiểm tra Actions của GitHub: Pages build and deployment phải hoàn tất. Mở lại website, làm mới trang. Kiểm tra tiêu đề PRO 3.0 · FREE EDITION. Nếu vẫn thấy 2.0, thử tab Safari riêng tư trước; không xóa dữ liệu website nếu chưa sao lưu dự án.
+Cài đặt: Sao lưu dự án (.vsp) trước. Giải nén ZIP và tải toàn bộ các file bên trong lên thư mục gốc repo video-studio-ai, nhánh main. Commit changes. Giữ nguyên GitHub Pages. Mở link cũ thêm ?v=4.0; nếu thấy giao diện cũ, mở tab riêng tư. Không xóa dữ liệu Safari nếu chưa sao lưu dự án.
 
-THỬ XUẤT VIDEO
-- Thêm 2 clip ngắn (3–5 giây mỗi clip) và thử phát toàn bộ. Chọn 480p.
-- Chọn MP4 H.264 · bộ mã hóa độc lập, rồi Xuất video. Lần đầu cần mạng tải FFmpeg WebAssembly từ CDN jsDelivr. Giữ trang mở và màn hình sáng. Nếu không thành công, đọc thông báo ở đầu trang, thử chế độ Tương thích (MP4 hoặc WebM tùy trình duyệt).
-- Khi xuất thành công, nhấn liên kết tải hoặc Chia sẻ / Lưu video vào Ảnh (nếu trình duyệt hỗ trợ).
-- Máy tính: Chrome/Edge; iPhone: Safari. Thử tăng độ phân giải sau khi xuất được clip ngắn. 4K thử nghiệm, không phù hợp với mọi điện thoại.
+Sử dụng: Trang chủ > Video mới > chọn clip. Chạm clip hoặc kéo thanh tua toàn dự án. Công cụ phía dưới mở bảng chỉnh sửa: cắt/tách, âm thanh, phụ đề, màu sắc, góc máy, chuyển cảnh, dựng nhanh, dự án. Lớp âm thanh hiện file lồng tiếng và thời điểm bắt đầu; lớp phụ đề hiển thị đoạn chữ có thời lượng thực. Bản này chỉ có một lớp lồng tiếng, không có waveform. Dự án lưu cục bộ một bản; hỗ trợ file VSP2 cũ. Không tự đồng bộ đám mây.
 
-TÍNH NĂNG VÀ GIỚI HẠN
-- Cắt, tách, sắp xếp, ghép, dựng nhanh theo độ dài (không phải AI chọn cảnh đẹp); zoom, xoay, lật, dịch khung, 8 preset màu; mờ/trượt qua nền đen; phụ đề thủ công, SRT; một track lồng tiếng/ghi âm.
-- Whisper tạo sub thử nghiệm, cần tải mô hình từ Internet và giải mã được âm thanh. Không bảo đảm iOS chạy được. Micro cần HTTPS và cấp quyền.
-- Giới hạn MP4 độc lập 250 MB tổng media, 100 đoạn sub/clip; điện thoại có thể hết bộ nhớ ngay cả khi nhỏ hơn. Màu xem trước và xuất có thể chênh lệch.
-- Lưu cục bộ 1 dự án, tương thích định dạng VSP2; chuyển file .vsp thủ công giữa thiết bị. Không có đồng bộ đám mây hay tài khoản. Không phải bản sao CapCut; chưa có AI tái tạo góc nhìn mới, chống rung, xóa nền, TTS hay dựng theo nhạc.
-- Không thu phí sử dụng, không chèn watermark, video xử lý tại thiết bị. Bộ mã hóa và AI tải tài nguyên bên ngoài; cần mạng và có thể không luôn sẵn có.
+Xuất: Nút Xuất > 480p hoặc 720p > Tự chọn hoặc Tương thích > Bắt đầu xuất video. Giữ màn hình sáng. Trên iOS, nếu trình duyệt quảng bá hỗ trợ MediaRecorder MP4 và canvas capture, tự chọn ưu tiên bộ mã hóa trình duyệt. Kết quả có thể là MP4 hoặc WebM tùy thiết bị. MP4 H.264 độc lập dùng FFmpeg WASM tải qua Internet, giới hạn 250 MB/tệp nguồn và 100 MB âm thanh; dự án lớn có thể hết RAM. Không có cam kết xử lý dự án dài/4K trên iPhone.
 
-KIỂM THỬ
-- Chromium: nhập hai video mẫu, tách clip, xuất bằng trình duyệt (VP9/Opus WebM 480x854), mở lại file VSP2, kiểm tra chiều rộng 390/1440 px, không lỗi JavaScript trong các thao tác này.
-- FFmpeg native trên máy kiểm thử: lệnh mã hóa 2 clip với crop, xoay, màu, fade/slide, âm lượng và nối MP4 H.264/AAC 480x854 thành công.
-- Chưa kiểm thử FFmpeg WebAssembly thực tế vì môi trường không truy cập CDN; chưa kiểm thử iPhone thật, AI, ghi âm, 4K. Không cam kết sửa được mọi lỗi xuất video.
+AI sub: Whisper tải mô hình từ CDN; thử nghiệm, cần RAM/mạng, tối đa 3 phút và 150 MB mỗi clip. Tự dựng là cắt theo độ dài cảnh, không phải AI chọn cảnh đẹp. Góc máy là zoom, xoay, nghiêng, dịch khung hình từ nguồn. Không có AI tái tạo góc nhìn, xóa nền, chống rung, thư viện hiệu ứng CapCut, nhiều lớp video, keyframe hay đồng bộ đám mây. Không thu phí tính năng, không watermark. Có thể phát sinh phí mạng.
+
+Kiểm thử: Chromium kích thước điện thoại/máy tính, nhập 2 clip mẫu, tua toàn dự án, chữ, xuất bằng MediaRecorder, quay lại trang chủ. Chưa kiểm thử Safari iPhone thật, mô hình AI, lưu IndexedDB qua hosting trong lần này hay FFmpeg WASM đầy đủ. Kiểm tra từng tính năng trước khi dùng cho dự án quan trọng.
