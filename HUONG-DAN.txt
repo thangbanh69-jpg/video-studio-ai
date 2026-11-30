@@ -1,29 +1,24 @@
-VIDEO STUDIO AI PRO 2.0 — MULTI PLATFORM
+VIDEO STUDIO AI PRO 3.0 – FREE EDITION
 
-Mở thử trên máy tính: giải nén ZIP và mở index.html bằng Chrome hoặc Edge.
-Một số chức năng (micro, lưu trữ, PWA) nên dùng qua HTTPS.
+CẬP NHẬT WEBSITE CŨ (không tạo repository mới)
+1. Lưu dự án đang làm hoặc tải file .vsp từ bản 2.0 trước khi cập nhật.
+2. Giải nén ZIP. Tải toàn bộ 8 file bên trong vào thư mục gốc nhánh main của repository video-studio-ai, ghi đè các file trùng tên. Commit changes.
+3. Kiểm tra Actions của GitHub: Pages build and deployment phải hoàn tất. Mở lại website, làm mới trang. Kiểm tra tiêu đề PRO 3.0 · FREE EDITION. Nếu vẫn thấy 2.0, thử tab Safari riêng tư trước; không xóa dữ liệu website nếu chưa sao lưu dự án.
 
-Để dùng chung trên máy tính, iPhone và Android:
-1. Giải nén ZIP, giữ các file cùng thư mục.
-2. Tạo repository công khai trên https://github.com/ tên video-studio-ai.
-3. Upload tất cả file trong ZIP vào thư mục gốc repository, commit.
-4. Settings > Pages > Deploy from a branch > main > / (root) > Save.
-5. Mở link Pages được cấp trên Chrome/Edge hoặc Safari. iPhone: Chia sẻ > Thêm vào MH chính.
-   Android: Chrome > menu > Thêm vào màn hình chính/Cài đặt nếu có.
+THỬ XUẤT VIDEO
+- Thêm 2 clip ngắn (3–5 giây mỗi clip) và thử phát toàn bộ. Chọn 480p.
+- Chọn MP4 H.264 · bộ mã hóa độc lập, rồi Xuất video. Lần đầu cần mạng tải FFmpeg WebAssembly từ CDN jsDelivr. Giữ trang mở và màn hình sáng. Nếu không thành công, đọc thông báo ở đầu trang, thử chế độ Tương thích (MP4 hoặc WebM tùy trình duyệt).
+- Khi xuất thành công, nhấn liên kết tải hoặc Chia sẻ / Lưu video vào Ảnh (nếu trình duyệt hỗ trợ).
+- Máy tính: Chrome/Edge; iPhone: Safari. Thử tăng độ phân giải sau khi xuất được clip ngắn. 4K thử nghiệm, không phù hợp với mọi điện thoại.
 
-Sử dụng: thêm clip, chọn tỷ lệ, chỉnh clip, thử Tự ghép, thêm phụ đề/giọng đọc, xuất video.
-Lưu dự án: nút Lưu dự án giữ một bản mới nhất trong IndexedDB của trình duyệt.
-Tải file dự án .vsp chứa video và thiết lập; gửi file sang máy khác và dùng Nhập file dự án.
-Đây là phương án chuyển thủ công, không có đăng nhập/đồng bộ đám mây.
-Phụ đề AI: thử clip ngắn dưới 3 phút/150 MB. Cần Internet để tải thư viện và mô hình Whisper.
-Nếu video không giải mã được âm thanh, chọn file MP3/WAV tương ứng. Có thể sửa phụ đề và tải SRT.
-Xuất 720p/1080p, MP4 nếu codec được hỗ trợ, nếu không WebM. Giữ tab mở và không khóa màn hình.
-Ghi âm cần HTTPS và quyền micro. Tự ghép là nối theo timeline + fade, không phân tích cảnh đẹp bằng AI.
-Chỉnh góc là zoom, xoay, dịch và lật video gốc; không tái tạo góc camera mới.
-Bộ lọc có thể khác giữa trình duyệt. Không hỗ trợ 4K trong phiên bản này.
-Video được xử lý tại trình duyệt; mô hình phụ đề và thư viện được tải từ bên ngoài.
-Đừng xóa dữ liệu trình duyệt nếu chưa sao lưu .vsp. Dự án lớn có thể vượt giới hạn bộ nhớ/lưu trữ.
+TÍNH NĂNG VÀ GIỚI HẠN
+- Cắt, tách, sắp xếp, ghép, dựng nhanh theo độ dài (không phải AI chọn cảnh đẹp); zoom, xoay, lật, dịch khung, 8 preset màu; mờ/trượt qua nền đen; phụ đề thủ công, SRT; một track lồng tiếng/ghi âm.
+- Whisper tạo sub thử nghiệm, cần tải mô hình từ Internet và giải mã được âm thanh. Không bảo đảm iOS chạy được. Micro cần HTTPS và cấp quyền.
+- Giới hạn MP4 độc lập 250 MB tổng media, 100 đoạn sub/clip; điện thoại có thể hết bộ nhớ ngay cả khi nhỏ hơn. Màu xem trước và xuất có thể chênh lệch.
+- Lưu cục bộ 1 dự án, tương thích định dạng VSP2; chuyển file .vsp thủ công giữa thiết bị. Không có đồng bộ đám mây hay tài khoản. Không phải bản sao CapCut; chưa có AI tái tạo góc nhìn mới, chống rung, xóa nền, TTS hay dựng theo nhạc.
+- Không thu phí sử dụng, không chèn watermark, video xử lý tại thiết bị. Bộ mã hóa và AI tải tài nguyên bên ngoài; cần mạng và có thể không luôn sẵn có.
 
-Kiểm thử: cú pháp JS, nhập/xuất .vsp, giữ thông số chỉnh sửa, bố cục 390px/1440px,
-và render hai clip mẫu trên Chromium. Chưa xác minh IndexedDB/PWA trên hosting HTTPS thật,
-chưa kiểm thử AI phụ đề, micro và Safari iPhone/Android thật. Website chưa được xuất bản.
+KIỂM THỬ
+- Chromium: nhập hai video mẫu, tách clip, xuất bằng trình duyệt (VP9/Opus WebM 480x854), mở lại file VSP2, kiểm tra chiều rộng 390/1440 px, không lỗi JavaScript trong các thao tác này.
+- FFmpeg native trên máy kiểm thử: lệnh mã hóa 2 clip với crop, xoay, màu, fade/slide, âm lượng và nối MP4 H.264/AAC 480x854 thành công.
+- Chưa kiểm thử FFmpeg WebAssembly thực tế vì môi trường không truy cập CDN; chưa kiểm thử iPhone thật, AI, ghi âm, 4K. Không cam kết sửa được mọi lỗi xuất video.
